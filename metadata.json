@@ -1,0 +1,6 @@
+{
+  "name": "Md cyber Studio",
+  "description": "منصة عربية لإدارة بوتات الذكاء الاصطناعي، الدردشة مع نموذج Md cyber، لوحة تحكم المطور، وواجهة API لنماذج Gemini وOllama.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
