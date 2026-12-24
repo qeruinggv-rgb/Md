@@ -54,9 +54,19 @@ export function buildSafePackageName(slug: string): string {
   return `com.mdcyber.${suffix}`;
 }
 
+export function normalizeGitHubRepo(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  return trimmed
+    .replace(/^https?:\/\/(?:www\.)?github\.com\//i, '')
+    .replace(/^github\.com\//i, '')
+    .replace(/\.git$/i, '')
+    .replace(/\/+$/, '');
+}
+
 export function getGitHubApkConfig(): { token: string; repo: string } | null {
-  const token = process.env.GITHUB_TOKEN?.trim() || '';
-  const repo = process.env.GITHUB_APK_REPO?.trim() || '';
+  const token = (process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '').trim();
+  const repo = normalizeGitHubRepo(process.env.GITHUB_APK_REPO || process.env.GITHUB_REPO || '');
   if (!token || !repo || !REPO_REGEX.test(repo)) return null;
   return { token, repo };
 }

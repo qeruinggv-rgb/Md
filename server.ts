@@ -2232,12 +2232,19 @@ async function startServer() {
 
   app.get('/api/health', (_req: Request, res: Response) => {
     const ollama = getActiveOllamaConfig();
+    const ghCfg = getGitHubApkConfig();
+    const matchingKeyNames = Object.keys(process.env).filter((k) =>
+      /^(GITHUB|GH_|TELEGRAM_BOT|OLLAMA)/.test(k) && Boolean(process.env[k]?.trim())
+    );
     res.json({
       ok: true,
       geminiConfigured: Boolean(process.env.GEMINI_API_KEY),
       ollamaConfigured: Boolean(ollama),
       ollamaModel: ollama?.model,
-      githubApkConfigured: Boolean(getGitHubApkConfig()),
+      githubApkConfigured: Boolean(ghCfg),
+      githubTokenPresent: Boolean((process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '').trim()),
+      githubRepoPresent: Boolean((process.env.GITHUB_APK_REPO || process.env.GITHUB_REPO || '').trim()),
+      configuredSecretKeys: matchingKeyNames,
       telegramConfigured: Boolean(getTelegramToken()),
       telegramPollingActive: telegramRuntime.pollingActive,
       telegramCommandsSynced: telegramRuntime.commandsSynced,
